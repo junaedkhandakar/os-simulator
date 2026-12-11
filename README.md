@@ -63,8 +63,34 @@ No build tools, package managers, or backend server are required.
 
 ```text
 OS-simulator/
-├── index.html   # Complete self-contained application (HTML, CSS, and JS engines)
-└── README.md    # Project documentation
+├── index.html              # Semantic HTML shell linking modular CSS and JS
+├── css/
+│   ├── base.css            # Design tokens (light/dark), layout, controls, tables, footer
+│   ├── cpu.css             # CPU Scheduling Simulator styles and Gantt chart
+│   ├── proc.css            # Process API Simulator styles, code viewer, SVG tree, console
+│   └── responsive.css      # Mobile and touch breakpoints
+├── js/
+│   ├── shell.js            # Global view switcher, theme toggle, responsive table helper
+│   ├── cpu-engine.js       # CPU scheduling engine (FCFS, SJF, STCF, RR, MLFQ) & presets
+│   ├── cpu-ui.js           # CPU scheduling DOM rendering, playback, Gantt chart, workload editor
+│   ├── proc-examples.js    # 11 built-in C example programs
+│   ├── proc-engine.js      # C subset lexer, parser, bytecode VM, and process scheduler
+│   └── proc-ui.js          # Process API DOM rendering, SVG tree, and state-space explorer
+├── tests/
+│   ├── cpu-engine.test.js  # CPU scheduling algorithm unit tests
+│   ├── proc-engine.test.js # C compiler, VM, fork/wait/exec/exit, and buffering tests
+│   └── dom-smoke.test.js   # HTML/CSS/JS asset and example compilation smoke tests
+└── README.md               # Project documentation
+```
+
+---
+
+## Running Tests
+
+Requires Node.js (tested with v24+):
+
+```bash
+node --test tests/*.test.js
 ```
 
 ---

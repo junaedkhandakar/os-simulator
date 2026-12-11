@@ -1,0 +1,135 @@
+/* ==========================================================================
+   MOBILE & TOUCH OPTIMIZATION (<= 720px & <= 640px)
+   ========================================================================== */
+@media (hover: none) {
+  .kbd-hint { display: none !important; }
+}
+
+@media (max-width: 720px) {
+  .topbar { padding: 0; }
+  .topbar-inner {
+    min-height: 0;
+    gap: 0;
+    padding: 0;
+  }
+  .brand { padding: 10px 0 10px 14px; font-size: 14px; }
+  .topbar-right { padding: 8px 14px 8px 0; gap: 8px; }
+  .credit-link { padding: 5px 9px; font-size: 12px; }
+  .app-switcher {
+    order: 3;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border-top: 1px solid var(--line);
+    background: var(--well);
+  }
+  .app-switcher button {
+    min-height: 44px;
+    justify-content: center;
+    padding: 0 10px;
+    font-size: 13.5px;
+  }
+  .app-switcher button[aria-selected="true"] {
+    background: var(--surface);
+  }
+  .kbd-hint { display: none; }
+}
+
+@media (max-width: 640px) {
+  body { font-size: 14px; }
+  .band { padding: 16px 14px; }
+  .band + .band { padding-top: 0; }
+  h1 { font-size: 22px; }
+  h2 { font-size: 15px; flex-wrap: wrap; }
+
+  /* Prevent iOS Safari zoom on input/select focus & ensure 44px tap targets */
+  select, input[type="number"], textarea { font-size: 16px; }
+  button, select, input[type="number"] { min-height: 42px; }
+  .icon-btn { width: 38px; height: 38px; min-height: 38px; }
+
+  /* Full-width algorithm switcher & example picker */
+  .hero-top-row { flex-direction: column; align-items: stretch; gap: 10px; }
+  .alg-tabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding: 3px;
+  }
+  .alg-tabs button {
+    min-height: 38px;
+    padding: 0 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .proc-top { flex-direction: column; align-items: stretch; gap: 10px; }
+  .proc-picker { width: 100%; }
+  .proc-picker select { width: 100%; min-width: 0; }
+
+  /* Compact metric strip */
+  .metric-cell { padding: 10px 12px; }
+  .metric-val { font-size: 18px; }
+  .metric-sub { font-size: 11px; }
+
+  /* Compact CPU Core & Queue Lanes */
+  .cpu-card { padding: 12px 14px; gap: 10px; }
+  .clock-display { font-size: 26px; }
+  .die-slot { min-height: 86px; padding: 10px; }
+  .die-slot .p-chip { min-width: 68px; height: 50px; font-size: 16px; }
+  .lh { padding: 10px 12px; }
+  .lq { padding: 10px 12px; min-height: 72px; gap: 6px; }
+  .p-chip { min-width: 50px; height: 44px; font-size: 13px; padding: 3px 7px; }
+
+  /* 5-button single-row mobile playback dock */
+  .ctl-bar { padding: 10px; gap: 8px; }
+  .ctl-group {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .ctl-group button {
+    min-width: 0;
+    min-height: 42px;
+    padding: 0 4px;
+    font-size: 12.5px;
+  }
+  .ctl-bar input[type="range"] {
+    flex: 1 1 100%;
+    min-height: 38px;
+  }
+  .ctl-speed { flex: 1 1 auto; justify-content: space-between; }
+  .ctl-speed select { min-width: 84px; }
+
+  /* Full-width selects in MLFQ bar & Process API settings bar */
+  .mbar, .set-bar { padding: 10px 12px; gap: 10px; }
+  .mbar label, .set-bar label { width: 100%; flex-wrap: wrap; }
+  .mbar select, .set-bar select { width: 100%; max-width: 100%; }
+  .mbar input[type="checkbox"], .set-bar input[type="checkbox"] { width: 20px; height: 20px; }
+  .pick-bar { padding: 10px 12px; }
+  .pick-bar button { flex: 1 1 auto; min-height: 42px; }
+
+  /* Workload table fits cleanly without horizontal scroll */
+  .wl th, .wl td { padding: 6px; }
+  .wl input { max-width: 74px; min-height: 38px; padding: 0 6px; }
+  .row-actions { flex-direction: column; align-items: stretch; gap: 8px; }
+  .row-actions button { width: 100%; }
+  .row-actions .ctl-speed { width: 100%; }
+  .row-actions .ctl-speed select { flex: 1 1 auto; }
+
+  /* Process API code, tree, console, and outputs heights for smooth page scrolling */
+  .code-view { max-height: 340px; font-size: 12px; line-height: 1.6; }
+  .code-view li::before { width: 28px; }
+  .code-editor { min-height: 280px; max-height: 380px; font-size: 14px; }
+  .treebox { max-height: 330px; min-height: 190px; padding: 8px; }
+  .term-out { min-height: 140px; max-height: 260px; font-size: 12.5px; }
+  .ev-hist { max-height: 200px; }
+  .outs-grid { grid-template-columns: 1fr; }
+  .help-cols { columns: 1; }
+
+  /* Gantt & Footer */
+  .gwrap { padding: 12px 10px 8px; }
+  .footer-inner { flex-direction: column; align-items: flex-start; gap: 6px; }
+}
